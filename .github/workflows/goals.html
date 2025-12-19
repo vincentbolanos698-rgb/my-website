@@ -1,0 +1,126 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial
+scale=1.0"> 
+<title>My Goals as a Student</title> 
+<link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+<header> 
+<h1>Welcome to My Personal Website</h1> 
+</header> 
+<nav> 
+<ul> 
+<li><a href="index.html">HOME</a></li> 
+<li class="dropdown"> 
+<a href="#" class="dropbtn">ABOUT</a> 
+<div class="dropdown-content"> 
+<a href="skills.html">Skills I'm Developing</a> 
+<a href="goals.html">My Goals as a Student</a> 
+<a href="funfacts.html">Fun Facts About Me</a> 
+</div> 
+</li> 
+<li><a href="gallery.html">GALLERY</a></li> 
+<li><a href="contact.html">CONTACT</a></li> 
+<a href="javascript:void(0);" class="logout-button" 
+onclick="confirmLogout()">LOG OUT</a> 
+</ul> 
+</nav> 
+<section id="section2"></section> 
+<section id="drop"> 
+<h2>MY GOALS AS A STUDENT</h2> 
+<p style="text-align: center;">Here are the aspirations I’m 
+passionately pursuing!</p> 
+<div class="goal-grid"> 
+<div class="goal-card" onclick="toggleGoalDetails(1)"> 
+<div class="goal-header" style="background-color: 
+#6a1b9a;"><strong>Short-Term Goals</strong></div> 
+<p><strong>Game Development. 
+</strong></p> 
+<div class="goal-details" id="goal1-details"> 
+<p>Learn the basics of game design, mechanics, and development tools.
+
+Create small game projects or prototypes to practice coding and design skills.
+
+Understand how to use game engines like Unity or Godot effectively...</p> 
+</div> 
+</div> 
+<div class="goal-card" onclick="toggleGoalDetails(1)"> 
+<div class="goal-header" style="background-color: 
+#0288d1;"><strong>Long-Term Goals</strong></div> 
+<p>Growing as a Game Developer.</p> 
+<div class="goal-details" id="goal2-details"> 
+<p>Build a portfolio of playable games to showcase my skills and creativity.
+
+Master advanced game development techniques, including physics, AI, and level design.
+
+Participate in game jams or collaborative projects to gain real-world experience..</p></p> 
+</div> 
+</div> 
+<div class="goal-card" onclick="toggleGoalDetails(2)"> 
+<div class="goal-header" style="background-color: 
+#ffb300;"><strong>Personal Development</strong></div> 
+<p>Skill Building for Game Development</p> 
+<div class="goal-details" id="goal3-details"> 
+<p>Improve problem-solving and critical thinking through coding challenges and debugging.
+
+Strengthen creativity and storytelling to make games more engaging.
+
+Develop discipline, focus, and teamwork skills for collaborative game projects..</p> 
+</div> 
+</div> 
+<div class="goal-card" onclick="toggleGoalDetails(2)"> 
+<div class="goal-header" style="background-color: 
+#e53935;"><strong>Career Goals</strong></div> 
+<p>Career Goals in Game Development. </p> 
+<div class="goal-details" id="goal4-details"> 
+<p>Pursue a career as a game developer or designer.
+
+Work on projects that combine coding, design, and user experience.
+
+Contribute to the gaming industry with innovative and fun experiences for players..</p> 
+</div> 
+</div> 
+</div> 
+</section> 
+</section> 
+<footer> 
+<p>&copy; 2025 Your Name.VINCENT B.</p> 
+</footer> 
+<div class="footer-divider"></div> <!-- Orange line --> 
+<!-- Embedded JavaScript --> 
+<script> 
+// Function to toggle details for both cards in a row 
+function toggleGoalDetails(group) { 
+const details1 = document.getElementById('goal' + (group * 2 - 
+1) + '-details'); 
+const details2 = document.getElementById('goal' + (group * 2) 
++ '-details'); 
+// Toggle visibility for the paired goals 
+details1.classList.toggle('active'); 
+details2.classList.toggle('active'); 
+} 
+</script> 
+<script> 
+// Logout function with confirmation 
+function confirmLogout() { 
+// Show a confirmation message to the user 
+const confirmLogout = confirm("Are you sure you want to log 
+out?"); 
+// If the user confirms, proceed with logging out 
+if (confirmLogout) { 
+// Mark the user as logged out in localStorage (if used) 
+localStorage.removeItem('isLoggedIn'); // Or any other keys 
+related to login credentials 
+// Redirect to the login page 
+window.location.href = 'login.html'; 
+} else { 
+// If the user cancels, do nothing 
+return; 
+} 
+} 
+</script> 
+</body> 
+</html>

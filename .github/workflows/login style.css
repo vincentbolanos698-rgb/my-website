@@ -1,0 +1,193 @@
+/* Reset and base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #8B4513, #A0522D, #654321); /* Coffee brown gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFF8DC; /* Cream for text */
+    overflow: hidden;
+}
+
+/* Container with correct width and height */
+.container {
+    display: flex;
+    width: 90%;          /* Adjusted to fit screen nicely */
+    max-width: 1100px;   /* Max width for desktop */
+    height: 600px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* Left panel styling */
+.left-side {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #FFF8DC; /* Cream */
+    text-shadow: 0 0 15px rgba(0,0,0,0.7);
+    min-width: 500px;
+}
+
+.left-side h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+.left-side h3 {
+    margin-top: 15px;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+.left-side p {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+.social-icons {
+    margin-top: 25px;
+}
+.social-icons a {
+    text-decoration: none;
+    color: #FFF8DC; /* Cream */
+    margin-right: 20px;
+    font-size: 24px;
+    transition: color 0.3s ease;
+}
+.social-icons a:hover {
+    color: #D2B48C; /* Light coffee brown */
+}
+
+/* Right panel - form */
+.right-side {
+    flex: 1;
+    background: linear-gradient(135deg, #654321, #A0522D); /* Darker coffee brown gradient */
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 0 15px 15px 0;
+    min-width: 400px;
+}
+
+#formTitle {
+    color: #FFF8DC; /* Cream */
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+form#authForm {
+    width: 100%;  /* Use full width of right side */
+}
+
+label {
+    display: block;
+    color: #D2B48C; /* Light coffee brown */
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;  /* Full width inputs */
+    padding: 14px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    outline: none;
+    background-color: #FFF8DC; /* Cream background for inputs */
+    color: #8B4513; /* Coffee brown text */
+}
+
+.show-password {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #D2B48C; /* Light coffee brown */
+    font-size: 0.9rem;
+}
+
+.show-password input {
+    margin-right: 10px;
+}
+
+button {
+    width: 100%;   /* Full width button */
+    background: #8B4513; /* Coffee brown */
+    border: none;
+    padding: 20px;
+    color: #FFF8DC; /* Cream */
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-bottom: 15px;
+}
+button:hover {
+    background: #A0522D; /* Medium coffee brown */
+}
+
+.message {
+    font-size: 14px;
+    min-height: 18px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+.error-msg {
+    color: #D2691E; /* Chocolate (reddish brown for errors) */
+    display: block;
+}
+
+#passwordMatchMessage {
+    min-height: 18px;
+}
+
+#toggleText {
+    color: #D2B48C; /* Light coffee brown */
+    font-size: 0.9rem;
+    text-align: center;
+}
+#toggleText a {
+    color: #FFF8DC; /* Cream */
+    font-weight: 600;
+    text-decoration: none;
+}
+#toggleText a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive for smaller devices */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        max-width: 600px;
+        border-radius: 15px;
+    }
+    .left-side, .right-side {
+        flex: none;
+        height: 300px;
+        border-radius: 15px 15px 0 0;
+        min-width: auto;
+        width: 100%;
+    }
+    .right-side {
+        border-radius: 0 0 15px 15px;
+    }
+}

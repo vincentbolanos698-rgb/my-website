@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Personal Website</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Full-screen lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox-content {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .prev {
+            left: 20px;
+        }
+        .next {
+            right: 20px;
+        }
+        /* Gallery styles */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .gallery-item {
+            flex: 1 1 300px; /* Flexible width, minimum 300px */
+            max-width: 300px;
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+        .thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+        .image-description {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to My Personal Website</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropbtn">ABOUT</a>
+                <div class="dropdown-content">
+                    <a href="skills.html">Skills I'm Developing</a>
+                    <a href="goals.html">My Goals as a Student</a>
+                    <a href="funfacts.html">Fun Facts About Me</a>
+                </div>
+            </li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <!-- FIXED LOGOUT BUTTON -->
+        <li><a href="javascript:void(0);" class="logout-button" onclick="confirmLogout()">LOG OUT</a></li>
+    </ul>
+</nav>
+
+    <section id="section2"></section>
+    <section id="gallery">
+        <h2>GALLERY</h2>
+        <p style="text-align: center;">Check out some of the images from my recent photography:</p>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="Mountain Landscape at Sunrise 01 - Matthias Hauser.jpg" alt="Project Image 1" class="thumbnail" onclick="openLightbox(0)">
+                <p class="image-description">A breathtaking misty mountain landscape at dawn, evoking peace and wonder.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="Explosive Abstract Wall Art Poster, Colorful….jpg" alt="Project Image 2" class="thumbnail" onclick="openLightbox(1)">
+                <p class="image-description">Swirling colors in abstract art, a burst of creativity and imagination.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="Art sunset.jpg" alt="Project Image 3" class="thumbnail" onclick="openLightbox(2)">
+                <p class="image-description">A golden sunset painting the city skyline, a symphony of light and shadow.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="Sea, Sky And Frangipani.jpg" alt="Project Image 4" class="thumbnail" onclick="openLightbox(3)">
+                <p class="image-description">Turquoise waves gently kissing a sandy beach, pure serenity in motion.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="Stary night sky over mountain.jpg" alt="Project Image 5" class="thumbnail" onclick="openLightbox(4)">
+                <p class="image-description">A starry night sky over mountains, a canvas of dreams and constellations.</p>
+            </div>
+			 <div class="gallery-item">
+                <img src="Nature.jpg" alt="Project Image 5" class="thumbnail" onclick="openLightbox(4)">
+                <p class="image-description">Nature tree</p>
+            </div>
+		 <div class="gallery-item">
+                <img src="sunflower.jpg" alt="Project Image 5" class="thumbnail" onclick="openLightbox(4)">
+                <p class="image-description">sunflower</p>
+            </div>
+		<div class="gallery-item">
+                <img src="Ballon.jpg" alt="Project Image 6" class="thumbnail" onclick="openLightbox(5)">
+                <p class="image-description">Colorful hot air balloons floating at sunrise, chasing horizons and new adventures.</p>
+            <!-- Add more gallery items as needed -->
+        </div>
+        <!-- Lightbox container -->
+        <div id="lightbox" class="lightbox">
+            <span class="close" onclick="closeLightbox()">&times;</span>
+            <img class="lightbox-content" id="lightboxImage" src="">
+            <a class="prev" onclick="changeImage(-1)">&#10094;</a>
+            <a class="next" onclick="changeImage(1)">&#10095;</a>
+        </div>
+    </section>
+    <script>
+        // Embedded JavaScript
+        // Logout function with confirmation
+        function confirmLogout() {
+            // Show a confirmation message to the user
+            const userConfirmed = confirm("Are you sure you want to log out?");
+            // If the user confirms, proceed with logging out
+            if (userConfirmed) {
+                // Mark the user as logged out in localStorage (if used)
+                localStorage.removeItem('isLoggedIn'); // Or any other keys related to login credentials
+                // Redirect to the login page
+                window.location.href = 'login.html';
+            } else {
+                // If the user cancels, do nothing
+                return;
+            }
+        }
+    </script>
+    <script>
+        let currentImageIndex = 0;
+        const images = document.querySelectorAll('.thumbnail'); // Get all the gallery images
+        let autoAdvanceInterval; // Variable to hold the auto-advance interval
+
+        function openLightbox() {
+            document.getElementById('lightbox').style.display = 'flex'; // Use flex to center the image
+            showImage(currentImageIndex); // Ensure the lightbox opens with the current image
+            startAutoAdvance(); // Start auto-advancing images
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            stopAutoAdvance(); // Stop auto-advancing when closing
+        }
+
+        function showImage(index) {
+            currentImageIndex = index; // Update the current image index
+            document.getElementById('lightboxImage').src = images[currentImageIndex].src;
+        }
+
+        function changeImage(direction) {
+            stopAutoAdvance(); // Stop auto-advance on manual change
+            currentImageIndex += direction;
+            // Wrap around when at the start or end of the images
+            if (currentImageIndex < 0) {
+                currentImageIndex = images.length - 1;
+            } else if (currentImageIndex >= images.length) {
+                currentImageIndex = 0;
+            }
+            // Show the new image
+            showImage(currentImageIndex);
+            startAutoAdvance(); // Restart auto-advance after manual change
+        }
+
+        function startAutoAdvance() {
+            autoAdvanceInterval = setInterval(() => {
+                changeImage(1); // Auto-advance to next image
+            }, 3000); // Change every 3 seconds (adjust as needed)
+        }
+
+        function stopAutoAdvance() {
+            clearInterval(autoAdvanceInterval);
+        }
+
+        // Set each thumbnail to open the lightbox with its corresponding image
+        images.forEach((img, index) => {
+            img.addEventListener('click', () => {
+                openLightbox();
+                showImage(index);
+            });
+        });
+    </script>
+    <footer>
+       <p>&copy; 2025 Your Name.VINCENT B.</p>
+    </footer>
+    <div class="footer-divider"></div>
+</body>
+</html>

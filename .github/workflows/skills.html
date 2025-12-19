@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills I'm Developing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to My Personal Website</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropbtn">ABOUT</a>
+                <div class="dropdown-content">
+                    <a href="skills.html">Skills I'm Developing</a>
+                    <a href="goals.html">My Goals as a Student</a>
+                    <a href="funfacts.html">Fun Facts About Me</a>
+                </div>
+            </li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="javascript:void(0);" class="logout-button" onclick="confirmLogout()">LOG OUT</a></li>
+        </ul>
+    </nav>
+    <section id="section2"></section>
+    <section id="drop">
+        <h2>SKILS I'M☠️DEVELOPING</h2>
+        <p>👨‍💻Every skill you practice today is an investment in the future you’re building. Go slow, learn deeply, and trust that small progress becomes big strength.”.</p>
+        <section id="skills">
+            <div class="tab">
+                <button class="tablinks" onclick="openTab(event, 'IT')">✅Game Development✅</button>
+                <button class="tablinks" onclick="openTab(event, 'GraphicDesign')">🎨 UI/UX Design🎨</button>
+                <button class="tablinks" onclick="openTab(event, 'PublicSpeaking')">📷 Photography & Media📷</button>
+                <button class="tablinks" onclick="openTab(event, 'ProblemSolving')">🔧 Leadership & Teamwork🔧</button>
+            </div>
+            <div id="IT" class="tabcontent">
+                <h3>✅Game Development✅</h3>
+                <ul>
+                    <li>Learning the fundamentals of game design and player experience.</li>
+                    <li>Exploring game engines like Unity and Godot to build interactive projects.</li>
+                    <li>Creating simple prototypes with character movement, obstacles, and scoring.</li>
+					 <li>Understanding how creativity and logic work together in gameplay mechanics.</li>
+                </ul>
+            </div>
+            <div id="GraphicDesign" class="tabcontent" style="display:none;">
+                <h3>🎨 UI/UX Design🎨</h3>
+                <ul>
+                    <li>Creating wireframes and prototypes to visualize app and website layouts.</li>
+                    <li>Studying user experience patterns to improve usability and flow.</li>
+                    <li>Focusing on accessibility to ensure smooth interaction for all users.</li>
+					<li>Designing intuitive and visually appealing user interfaces.</li>
+                </ul>
+            </div>
+            <div id="PublicSpeaking" class="tabcontent" style="display:none;">
+                <h3>📷 Photography & Media📷</h3>
+                <ul>
+                    <li>Exploring visual storytelling to enhance content and expression.</li>
+                    <li>Learning photo-editing techniques through Lightroom or mobile apps.</li>
+                    <li>Capturing creative photos using composition, lighting, and angles.</li>
+                    <li>Developing a consistent editing style for creative projects or social media.</li>
+			   </ul>
+            </div>
+            <div id="ProblemSolving" class="tabcontent" style="display:none;">
+                <h3>🔧 Leadership & Teamwork🔧</h3>
+                <ul>
+                    <li>Building strong collaboration skills through group activities.</li>
+                    <li>Learning how to guide, motivate, and support team members.</li>
+                    <li>Practicing clear communication, delegation, and task management.</li>
+					<li>Strengthening emotional intelligence and adaptability in team settings.</li>
+                </ul>
+            </div>
+        </section>
+    </section>
+    <footer>
+        <p>&copy; 2025 Your Name.VINCENT B.</p>
+    </footer>
+    <div class="footer-divider"></div> <!-- Orange line -->
+    <!-- Embedded JavaScript -->
+    <script>
+        function openTab(evt, tabName) {
+            // Get all tab content elements
+            const tabcontents = document.getElementsByClassName("tabcontent");
+            // Hide all tab content
+            for (let i = 0; i < tabcontents.length; i++) {
+                tabcontents[i].style.display = "none";
+            }
+            // Remove "active" class from all tab links
+            const tablinks = document.getElementsByClassName("tablinks");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            // Show the current tab
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.classList.add("active");
+        }
+        // Initially show the first tab content
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelector('.tablinks').click(); // Simulates a click on the first tab
+        });
+    </script>
+    <script>
+        // Logout function with confirmation
+        function confirmLogout() {
+            // Show a confirmation message to the user
+            const userConfirmed = confirm("Are you sure you want to log out?");
+            // If the user confirms, proceed with logging out
+            if (userConfirmed) {
+                // Mark the user as logged out in localStorage (if used)
+                localStorage.removeItem('isLoggedIn'); // Or any other keys related to login credentials
+                // Redirect to the login page
+                window.location.href = 'login.html';
+            } else {
+                // If the user cancels, do nothing
+                return;
+            }
+        }
+    </script>
+</body>
+</html>

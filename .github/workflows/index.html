@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Personal Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>WELCOME TO MY PERSONAL WEBSITE</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropbtn">ABOUT</a>
+                <div class="dropdown-content">
+                    <a href="skills.html">Skills I'm Developing</a>
+                    <a href="goals.html">My Goals as a Student</a>
+                    <a href="funfacts.html">Fun Facts About Me</a>
+                </div>
+            </li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="javascript:void(0);" class="logout-button" onclick="confirmLogout()">LOG OUT</a></li>
+        </ul>
+    </nav>
+    <section id="section2"></section>
+    <div class="slider">
+        <div class="slides">
+            <div class="slide">
+                <img src="Breathe Fresh 🌿  The world is calling_   Let the….jpg" alt="Image 1">
+                <div class="text-overlay"><h1>	HI WELCOME TO MY WEBSITE!</h1></div>
+            </div>
+            <div class="slide">
+                <img src="GamingAdventure_ gamingculture gamingposts….jpg" alt="Image 2">
+                <div class="text-overlay"><h1>GAME DEVELOPMENT</h1></div>
+            </div>
+            <div class="slide">
+                <img src="undefined.jpg" alt="Image 3">
+                <div class="text-overlay"><h1>I ENJOY EXPLORING </h1></div>
+            </div>
+        </div>
+    <div class="container"> <!-- Moved up: Personal section now comes right after slider for better flow -->
+        <div class="image-section">
+            <img src="cent.jpg" alt="Vincent Image">
+        </div>
+        <div class="quote-section">
+            <h1>👋Hi, I'm Vincent!</h1>
+            <p>Hi! I’m 🙋‍♂️Vincent, a student who’s passionate about creating games. I enjoy learning📒how to bring ideas to life through coding, game mechanics, and design. 
+			I’m always exploring new tools and techniques to improve my skills, and my goal is to make games👾 that are fun, engaging, and memorable for players.</p>
+            <blockquote>
+                "Innovation distinguishes between a leader and a follower."
+            </blockquote>
+        </div>
+    </div>
+    <section id="drop"> <!-- Moved down: Fun facts now follow personal section -->
+        <h2>FUN FACTS👻ABOUT ME</h2>
+        <p>Welcome to My Fun Facts! 🎉
+Step into my world and discover what makes me, me! From my love for coding and creating games👾 to the little things that spark my creativity—like music,
+ coffee, and exploring new ideas—these fun facts give you a peek into my passions, hobbies, and what inspires me every day.</p>
+        <div class="funfact-container">
+            <div class="funfact-card">
+                <div class="funfact-inner">
+                    <div class="funfact-front">
+                        <p>💖🫡I love coding and creating games.</p>
+                    </div>
+                    <div class="funfact-back">
+                        <p>🫵You are enjoy building interactive experiences, showing creativity and technical interest.!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="funfact-card">
+                <div class="funfact-inner">
+                    <div class="funfact-front">
+                        <p>☕Coffee is my ultimate study buddy.!</p>
+                    </div>
+                    <div class="funfact-back">
+                        <p>🍵Coffee helps you stay focused and energized while learning, coding, or working on projects.!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="funfact-card">
+                <div class="funfact-inner">
+                    <div class="funfact-front">
+                        <p>>🎶🔊I get my best ideas while listening to music!</p>
+                    </div>
+                    <div class="funfact-back">
+                        <p>🎵Music inspires your creativity and helps you think clearly when brainstorming or problem-solving.!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="funfact-card">
+                <div class="funfact-inner">
+                    <div class="funfact-front">
+                        <p>😊I enjoy exploring new technologies and tools.!</p>
+                    </div>
+                    <div class="funfact-back">
+                        <p>🥷You are curious and always eager to learn new skills, staying up-to-date with technology.!!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- See More Button -->
+        <div class="see-more-container">
+            <a href="funfacts.html" class="see-more-button">See More Funfacts</a>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2025. VINCENT T. BOLANOS All rights reserved.</p>
+    </footer>
+    <div class="footer-divider"></div> <!-- Orange line -->
+    <!-- Lightbox Container -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close" onclick="event.stopPropagation(); closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightboxImage" src="">
+    </div>
+    <!-- Embedded JavaScript -->
+    <script>
+        const slides = document.querySelector('.slides');
+        let index = 0;
+        function showNextSlide() {
+            index = (index + 1) % 3;
+            slides.style.transform = 'translateX(' + (-index * 100) + '%)';
+        }
+        setInterval(showNextSlide, 3000); // Change slide every 3 seconds
+
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            lightboxImage.src = imageSrc;
+            lightbox.style.display = 'block';
+            // Hide header and nav
+            document.querySelector('header').style.display = 'none';
+            // Hides the header
+            document.querySelector('nav').style.display = 'none';
+            // Hides the nav
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.display = 'none';
+            // Show header and nav
+            document.querySelector('header').style.display = 'block';
+            // Shows the header
+            document.querySelector('nav').style.display = 'flex'; // Shows the nav
+        }
+    </script>
+    <script>
+        // Logout function with confirmation
+        function confirmLogout() {
+            // Show a confirmation message to the user
+            const confirmLogout = confirm("Are you sure you want to log out?");
+            // If the user confirms, proceed with logging out
+            if (confirmLogout) {
+                // Mark the user as logged out in localStorage (if used)
+                localStorage.removeItem('isLoggedIn'); // Or any other keys related to login credentials
+                // Redirect to the login page
+                window.location.href = 'login.html';
+            } else {
+                // If the user cancels, do nothing
+                return;
+            }
+        }
+    </script>
+</body>
+</html>

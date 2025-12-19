@@ -1,0 +1,139 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial
+scale=1.0"> 
+<title>Fun Facts About Me</title> 
+<link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+<header> 
+<h1>Welcome to My Personal Website</h1> 
+</header> 
+<nav> 
+<ul> 
+<li><a href="index.html">HOME</a></li> 
+<li class="dropdown"> 
+<a href="#" class="dropbtn">ABOUT</a> 
+<div class="dropdown-content"> 
+<a href="skills.html">Skills I'm Developing</a> 
+<a href="goals.html">My Goals as a Student</a> 
+<a href="funfacts.html">Fun Facts About Me</a> 
+</div> 
+</li> 
+<li><a href="gallery.html">GALLERY</a></li> 
+<li><a href="contact.html">CONTACT</a></li> 
+<a href="javascript:void(0);" class="logout-button" 
+onclick="confirmLogout()">LOG OUT</a> 
+</ul> 
+</nav> 
+<section id="section2"></section> 
+<section id="drop"> 
+<h2>FUN FACTS👻ABOUT ME</h2> 
+<p>🎵Music is a huge part of my life it sparks inspiration, helps me focus, and turns ordinary moments into creative breakthroughs.
+Coffee is my trusty sidekick, energizing me for long coding sessions, 🤯brainstorming marathons, or just enjoying quiet reflection time.. </p> 
+<div class="funfact-container"> 
+<div class="funfact-card"> 
+<div class="funfact-inner"> 
+<div class="funfact-front"> 
+<p>👨‍💻Tech Tinkerer!</p> 
+</div> 
+<div class="funfact-back"> 
+<p>💖I love breaking things (digitally) just to learn how to fix them!</p> 
+</div> 
+</div> 
+</div> 
+<div class="funfact-card"> 
+<div class="funfact-inner"> 
+<div class="funfact-front"> 
+<p>🌃Night Owl Coder!</p> 
+</div> 
+<div class="funfact-back"> 
+<p>🧠🤯My brain writes the cleanest code between 12 AM and 3 AM.!</p> 
+</div> 
+</div> 
+</div> 
+<div class="funfact-card"> 
+<div class="funfact-inner"> 
+<div class="funfact-front"> 
+<p>😋🍓Snack-Powered Developer! </p> 
+</div> 
+<div class="funfact-back"> 
+<p>🍟Chips + coffee = my ultimate debugging combo.!</p> 
+</div></div></div> 
+<div class="funfact-card"> 
+<div class="funfact-inner"> 
+<div class="funfact-front"> 
+<p> 🎶📓Visual Learner! </p> 
+</div> 
+<div class="funfact-back"> 
+<p>🫡I understand code better when I doodle it first!</p> 
+</div></div></div></div> 
+<div class="funfact-container"> 
+<div class="funfact-card"> 
+<div class="funfact-inner"> 
+<div class="funfact-front"> 
+<p>❌Error Collector!</p> 
+</div> 
+<div class="funfact-back"> 
+<p>❎If errors were trophies, I’d be a champion.!</p> 
+</div> 
+</div> 
+</div> 
+<div class="funfact-card"> 
+<div class="funfact-inner"> 
+<div class="funfact-front"> 
+<p>⌨️Keyboard Speedster!</p> 
+</div> 
+<div class="funfact-back"> 
+<p>💻My typing speed gets 2× faster when I'm excited about a project.!</p> 
+</div> 
+</div> 
+</div> 
+<div class="funfact-card"> 
+<div class="funfact-inner"> 
+<div class="funfact-front"> 
+<p>🎧🎛️Music Mood Coder!! </p> 
+</div> 
+<div class="funfact-back"> 
+<p>🐞The type of bug I fix depends on the playlist I’m listening to.!</p> 
+</div> 
+</div> 
+</div> 
+<div class="funfact-card"> 
+<div class="funfact-inner"> 
+<div class="funfact-front"> 
+<p>🌒🌜Big Dream Builder!! </p> 
+</div> 
+<div class="funfact-back"> 
+<p>1️⃣One day, I want to create an app people use every day.!</p> 
+</div> 
+</div></div></div></div> 
+</section> 
+<!-- Embedded JavaScript --> 
+<script> 
+// Logout function with confirmation 
+function confirmLogout() { 
+// Show a confirmation message to the user 
+const confirmLogout = confirm("Are you sure you want to log 
+out?"); 
+// If the user confirms, proceed with logging out 
+if (confirmLogout) { 
+// Mark the user as logged out in localStorage (if used) 
+localStorage.removeItem('isLoggedIn'); // Or any other keys 
+related to login credentials 
+// Redirect to the login page 
+window.location.href = 'login.html'; 
+} else { 
+// If the user cancels, do nothing 
+return; 
+} 
+} 
+</script> 
+<footer> 
+<p>&copy; 2025 Your Name.VINCENT B.</p> 
+</footer> 
+<div class="footer-divider"></div> <!-- Orange line --> 
+</body> 
+</html>
